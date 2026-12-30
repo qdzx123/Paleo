@@ -2,13 +2,13 @@
 
 本分支基于 [Paleo 意大利语数字版](https://github.com/Tannoiser2/Paleo)，同一个程序支持意大利语和简体中文。游戏由 Peter Rustemeyer 设计，Hans im Glück 出版，供个人非商业使用。
 
-## [打开网页版](https://qdzx123.github.io/Paleo/)
+## 网页版
 
 使用支持 WebGL 2 的浏览器。首次打开需要下载游戏资源，建议使用 Wi-Fi。进度保存在当前浏览器的站点数据里，清除数据会删除本地存档。
 
 手机默认使用二维桌面。上下滑动可查看更多设置和行动，点按翻开的卡牌可查看大图和牌文。通过「部落」「营地」「夜晚与日志」切换视图。竖屏时在下方选择行动，横屏时在右侧选择，转屏可以继续当前对局。
 
-电脑保留原有布局和 3D 选项。若自动识别的布局不合适，可直接打开[触屏版](https://qdzx123.github.io/Paleo/?layout=mobile)或[桌面版](https://qdzx123.github.io/Paleo/?layout=desktop)。
+电脑保留原有布局和 3D 选项。若自动识别的布局不合适，可在网页地址末尾加上 `?layout=mobile` 或 `?layout=desktop` 切换。
 
 ## 切换语言
 
@@ -28,7 +28,7 @@ Windows 版支持按语言读取自己的 WebP 卡图。关闭游戏，将有权
 
 ## 运行与验证
 
-网页版源码在 `web/mobile` 分支。安装 Godot 4.7、对应的 Web 导出模板、Python 和 fontTools 后，运行 `python tools/build_web.py`。若 Godot 不在 PATH 中，可将环境变量 `GODOT` 指向可执行文件。脚本在临时副本中精简中文字体，输出到 `build/web/`，保留游戏用字和常用汉字，部分生僻人名可能缺字。可运行 `python -m http.server 8000 --bind 127.0.0.1 --directory build/web` 在本机预览。发布时只把该目录内容（包括 `.nojekyll`）提交到 `gh-pages` 根目录。GitHub Pages 使用该分支，与原项目的部署流程分开。
+网页版源码在 `web/mobile` 分支。安装 Godot 4.7、对应的 Web 导出模板、Python 和 fontTools 后，运行 `python tools/build_web.py`。若 Godot 不在 PATH 中，可将环境变量 `GODOT` 指向可执行文件。脚本在临时副本中精简中文字体，输出到 `build/web/`，保留游戏用字和常用汉字，部分生僻人名可能缺字。可运行 `python -m http.server 8000 --bind 127.0.0.1 --directory build/web` 在本机预览。如需部署到有单文件大小限制的独立静态站点，运行 `python tools/prepare_static_site.py build/site`，再将 `build/site/` 的内容部署到站点根目录。该步骤将资源分块，校验内容，并只在游戏加载器内重组文件。
 
 用 Godot 4.7 打开 `project.godot`，按 F5 运行。安装对应的导出模板后，可使用 Web 或 Windows Desktop 预设。命令行示例在项目根目录执行，最后一项字形检查需要 Python 和 fontTools。
 
