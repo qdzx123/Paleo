@@ -475,7 +475,13 @@
     "Guerriere: %d": "女战士 %d",
     "Cimitero: %d": "坟墓 %d",
     "La belva è %s": "恶兽%s",
-    "  (dorme)": "（已休息）"
+    "  (dorme)": "（已休息）",
+    "Tribù": "部落",
+    "Notte e diario": "夜晚与日志",
+    "Tocca una carta scoperta per leggerla.": "轻点正面卡牌查看详情。",
+    "Giorno %d": "第 %d 天",
+    "Riprendi": "继续游戏",
+    "Nuova partita": "开始新游戏"
   },
   "carte": {
     "1": "工匠",

@@ -22,7 +22,7 @@ var griglia: GridContainer
 var pannello_scelta: PanelContainer
 var scelta_titolo: Label
 var scelta_testo: Label
-var scelta_opzioni: HFlowContainer
+var scelta_opzioni: Container
 var scelta_scroll: ScrollContainer
 var registro: RichTextLabel
 var zoom: PanelContainer
@@ -340,7 +340,10 @@ func _aggiorna_colonna_sx() -> void:
 		cv.add_child(l)
 		hm.add_child(cv)
 	if not motore.guerriere.is_empty():
-		v.add_child(UI.etichetta(Lingua.t("Guerriere di guardia: %d (danni alla prima: %d)") % [motore.guerriere.size(), motore.guerriere_danni], 16, UI.PERGAMENA))
+		var guardia := UI.etichetta(Lingua.t("Guerriere di guardia: %d (danni alla prima: %d)") % [motore.guerriere.size(), motore.guerriere_danni], 16, UI.PERGAMENA)
+		if UI.mobile:
+			guardia.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		v.add_child(guardia)
 		var hg := HBoxContainer.new()
 		for g in motore.guerriere:
 			hg.add_child(_carta(g, 60, 92))
@@ -375,7 +378,7 @@ func _aggiorna_colonna_sx() -> void:
 		b.add_child(UI.etichetta(Lingua.t("Nessuna idea nuova: trovale nelle Case."), 16, UI.CENERE))
 	# Natura: scarti
 	var n := _sezione(col_sx, Lingua.t("Natura"))
-	var hn := HBoxContainer.new()
+	var hn: Container = HFlowContainer.new() if UI.mobile else HBoxContainer.new()
 	hn.add_theme_constant_override("separation", 10)
 	n.add_child(hn)
 	var cop := VBoxContainer.new()
@@ -407,7 +410,10 @@ func _aggiorna_colonna_sx() -> void:
 func _aggiorna_colonna_dx() -> void:
 	_svuota(col_dx)
 	var v := _sezione(col_dx, Lingua.t("Notte"))
-	v.add_child(UI.etichetta(Lingua.t("Missioni (ogni notte, una azione ciascuna):"), 16, UI.CENERE))
+	var missioni := UI.etichetta(Lingua.t("Missioni (ogni notte, una azione ciascuna):"), 16, UI.CENERE)
+	if UI.mobile:
+		missioni.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(missioni)
 	var hm := HFlowContainer.new()
 	hm.add_theme_constant_override("h_separation", 6)
 	v.add_child(hm)
@@ -848,7 +854,15 @@ func _alla_fine(esito: String) -> void:
 	cc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	fondo.add_child(cc)
 	var p := UI.pannello(Color(0.18, 0.11, 0.07, 0.98), UI.OCRA)
-	cc.add_child(p)
+	if UI.mobile:
+		var sc := ScrollContainer.new()
+		sc.custom_minimum_size = Vector2(570, 550)
+		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		cc.add_child(sc)
+		sc.add_child(p)
+		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	else:
+		cc.add_child(p)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -857,6 +871,9 @@ func _alla_fine(esito: String) -> void:
 	var vittoria := Lingua.t("Avete sconfitto la tigre dai denti a sciabola!") if motore.moduli.has("J") else Lingua.t("La pittura rupestre è completa!")
 	var t := UI.titolo(vittoria if vinto else Lingua.t("La tribù non ce l'ha fatta"), 64, UI.OCRA if vinto else UI.RUGGINE)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if UI.mobile:
+		t.add_theme_font_size_override("font_size", 38)
+		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(t)
 	var hp := HBoxContainer.new()
 	hp.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -869,13 +886,18 @@ func _alla_fine(esito: String) -> void:
 	var testo := Lingua.t("Giorni: %d. Teschi: %d su 5. Pezzi di pittura: %d su 5.") % [motore.giorno, motore.teschi, motore.vittorie]
 	var lt := UI.etichetta(testo, 22, UI.PERGAMENA)
 	lt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if UI.mobile:
+		lt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(lt)
 	var risultati := _conquiste()
 	if not risultati.is_empty():
 		var lc := UI.etichetta(Lingua.t("Conquiste: ") + Lingua.t(", ").join(risultati), 20, UI.OCRA)
 		lc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		if UI.mobile:
+			lc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		v.add_child(lc)
-	var hb := HBoxContainer.new()
+	var hb := BoxContainer.new()
+	hb.vertical = UI.mobile
 	hb.alignment = BoxContainer.ALIGNMENT_CENTER
 	hb.add_theme_constant_override("separation", 16)
 	v.add_child(hb)

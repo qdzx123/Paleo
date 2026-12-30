@@ -18,6 +18,7 @@ static var font_testo: Font
 static var font_grassetto: Font
 static var font_corsivo: Font
 static var _tex := {}
+static var mobile := false
 static var _lingua_font := ""
 static var _font_sc: FontFile
 
@@ -96,7 +97,7 @@ static func make_theme() -> Theme:
 	carica_font()
 	var t := Theme.new()
 	t.default_font = font_testo
-	t.default_font_size = 20
+	t.default_font_size = 24 if mobile else 20
 	t.set_color("font_color", "Label", PERGAMENA)
 	t.set_color("default_color", "RichTextLabel", PERGAMENA)
 	t.set_font("bold_font", "RichTextLabel", font_grassetto)
@@ -180,6 +181,11 @@ static func make_theme() -> Theme:
 		t.set_stylebox("grabber_highlight", cls, sb)
 		t.set_stylebox("grabber_pressed", cls, sb)
 		t.set_stylebox("scroll", cls, sbg)
+	if mobile:
+		for cls in ["OptionButton", "CheckBox", "LineEdit", "PopupMenu"]:
+			t.set_font_size("font_size", cls, 24)
+		t.set_constant("v_separation", "PopupMenu", 24)
+		t.set_constant("h_separation", "CheckBox", 14)
 	return t
 
 
@@ -254,7 +260,7 @@ static func etichetta(testo: String, size := 20, col := PERGAMENA, grassetto := 
 	carica_font()
 	var l := Label.new()
 	l.text = testo
-	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_font_size_override("font_size", maxi(size, 22) if mobile else size)
 	l.add_theme_color_override("font_color", col)
 	if grassetto:
 		l.add_theme_font_override("font", font_grassetto)
@@ -274,7 +280,9 @@ static func immagine(t: Texture2D, w: float, h: float) -> TextureRect:
 static func bottone(testo: String, size := 20) -> Button:
 	var b := Button.new()
 	b.text = testo
-	b.add_theme_font_size_override("font_size", size)
+	b.add_theme_font_size_override("font_size", maxi(size, 24) if mobile else size)
+	if mobile:
+		b.custom_minimum_size.y = 68
 	return b
 
 

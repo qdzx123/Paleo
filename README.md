@@ -4,7 +4,9 @@ Versione digitale amatoriale di **Paleo** (Peter Rustemeyer, Hans im Glück, 202
 un gioco cooperativo in cui la tribù esplora l'età della pietra carta dopo carta, guardando solo i
 dorsi, per sopravvivere alle notti e completare la pittura rupestre.
 
-[中文说明](README.zh-CN.md) · [Versione online del progetto originale](https://tannoiser2.github.io/Paleo/)
+[Gioca sul web](https://qdzx123.github.io/Paleo/) · [中文说明](README.zh-CN.md) · [Versione online del progetto originale](https://tannoiser2.github.io/Paleo/)
+
+Su telefono tocca una carta scoperta per ingrandirla. Le azioni compaiono sotto il tavolo in verticale e a destra in orizzontale. Se necessario, puoi scegliere la [vista touch](https://qdzx123.github.io/Paleo/?layout=mobile) o la [vista desktop](https://qdzx123.github.io/Paleo/?layout=desktop). I salvataggi locali restano nel browser in uso.
 
 ## Lingue
 

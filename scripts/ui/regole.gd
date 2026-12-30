@@ -66,9 +66,9 @@ func _ready() -> void:
 	var m := MarginContainer.new()
 	m.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for s in ["left", "right"]:
-		m.add_theme_constant_override("margin_" + s, 160)
+		m.add_theme_constant_override("margin_" + s, 14 if UI.mobile else 160)
 	for s in ["top", "bottom"]:
-		m.add_theme_constant_override("margin_" + s, 30)
+		m.add_theme_constant_override("margin_" + s, 14 if UI.mobile else 30)
 	add_child(m)
 	var p := UI.pannello(Color(0.16, 0.11, 0.08, 0.98), UI.OCRA)
 	m.add_child(p)
@@ -77,7 +77,7 @@ func _ready() -> void:
 	p.add_child(v)
 	var h := HBoxContainer.new()
 	v.add_child(h)
-	h.add_child(UI.titolo(Lingua.t("Regole di Paleo"), 56))
+	h.add_child(UI.titolo(Lingua.t("Regole" if UI.mobile else "Regole di Paleo"), 36 if UI.mobile else 56))
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(sp)
@@ -87,9 +87,11 @@ func _ready() -> void:
 	var t := RichTextLabel.new()
 	t.bbcode_enabled = true
 	t.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	t.add_theme_font_size_override("normal_font_size", 21)
-	t.add_theme_font_size_override("bold_font_size", 21)
+	t.add_theme_font_size_override("normal_font_size", 25 if UI.mobile else 21)
+	t.add_theme_font_size_override("bold_font_size", 25 if UI.mobile else 21)
 	t.text = Lingua.regole(REGOLE)
+	if UI.mobile:
+		t.text = t.text.replace("鼠标悬停在卡牌上", "点按正面卡牌").replace("Passa il mouse su una carta", "Tocca una carta scoperta")
 	v.add_child(t)
 
 

@@ -18,6 +18,12 @@ func get_net() -> Net:
 
 
 func _ready() -> void:
+	# La dimensione logica segue il lato corto, anche dopo una rotazione.
+	UI.mobile = OS.get_cmdline_user_args().has("--mobile")
+	if OS.has_feature("web"):
+		UI.mobile = bool(JavaScriptBridge.eval("window.paleoMobile === true", true))
+	if UI.mobile:
+		get_window().content_scale_size = Vector2i(600, 600)
 	Lingua.inizializza()
 	theme = UI.make_theme()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -56,7 +62,7 @@ func _clear() -> void:
 
 func show_menu() -> void:
 	_clear()
-	var m := preload("res://scripts/ui/menu.gd").new()
+	var m = preload("res://scripts/ui/menu_mobile.gd").new() if UI.mobile else preload("res://scripts/ui/menu.gd").new()
 	m.main = self
 	add_child(m)
 	current = m
@@ -64,7 +70,9 @@ func show_menu() -> void:
 
 func start_game(config: Dictionary) -> void:
 	_clear()
-	var g := preload("res://scripts/ui/partita.gd").new()
+	var g = preload("res://scripts/ui/partita_mobile.gd").new() if UI.mobile else preload("res://scripts/ui/partita.gd").new()
+	if UI.mobile:
+		config["vista3d"] = false
 	g.main = self
 	g.config = config
 	add_child(g)

@@ -127,6 +127,10 @@ func _costruisci() -> void:
 	dx.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	dx.add_theme_constant_override("separation", 12)
 	sc.add_child(dx)
+	_impostazioni(dx)
+
+
+func _impostazioni(dx: VBoxContainer) -> void:
 	# livello / moduli
 	var p1 := UI.pannello()
 	dx.add_child(p1)
@@ -149,7 +153,10 @@ func _costruisci() -> void:
 			lingua.select(lingua.item_count - 1)
 	lingua.item_selected.connect(_cambia_lingua)
 	intestazione.add_child(lingua)
-	var hl := HBoxContainer.new()
+	if UI.mobile:
+		lingua.custom_minimum_size.y = 64
+	var hl := BoxContainer.new()
+	hl.vertical = UI.mobile
 	hl.add_theme_constant_override("separation", 10)
 	v1.add_child(hl)
 	var cb_liv := CheckBox.new()
@@ -157,9 +164,15 @@ func _costruisci() -> void:
 	cb_liv.button_pressed = usa_livello
 	hl.add_child(cb_liv)
 	opt_livello = OptionButton.new()
+	if UI.mobile:
+		cb_liv.custom_minimum_size.y = 58
+		opt_livello.fit_to_longest_item = false
+		opt_livello.clip_text = true
+		opt_livello.custom_minimum_size.y = 68
 	for k in Dati.LIVELLI.size():
 		var L: Dictionary = Dati.LIVELLI[k]
-		opt_livello.add_item("%s — %s" % [L["nome"], " + ".join(L["moduli"].map(func(x): return Dati.MODULI[x]["nome"]))], k)
+		var nomi: Array = L["moduli"] if UI.mobile else L["moduli"].map(func(x): return Dati.MODULI[x]["nome"])
+		opt_livello.add_item("%s — %s" % [L["nome"], " + ".join(nomi)], k)
 	opt_livello.select(livello)
 	opt_livello.item_selected.connect(func(i): livello = i; _aggiorna_moduli())
 	hl.add_child(opt_livello)
@@ -168,7 +181,7 @@ func _costruisci() -> void:
 	lbl_moduli.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v1.add_child(lbl_moduli)
 	box_moduli = GridContainer.new()
-	box_moduli.columns = 2
+	box_moduli.columns = 1 if UI.mobile else 2
 	v1.add_child(box_moduli)
 	_aggiorna_moduli()
 	# gruppi
@@ -208,7 +221,7 @@ func _costruisci() -> void:
 	p3.add_child(v3)
 	v3.add_child(UI.titolo(Lingua.t("Varianti"), 38))
 	var gv := GridContainer.new()
-	gv.columns = 2
+	gv.columns = 1 if UI.mobile else 2
 	v3.add_child(gv)
 	for k in Dati.VARIANTI:
 		var V: Dictionary = Dati.VARIANTI[k]
@@ -217,7 +230,16 @@ func _costruisci() -> void:
 		cb.tooltip_text = V["testo"]
 		cb.button_pressed = varianti.get(k, false)
 		cb.toggled.connect(func(on): varianti[k] = on)
+		if UI.mobile:
+			cb.custom_minimum_size.y = 62
+			cb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			cb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		gv.add_child(cb)
+		if UI.mobile:
+			var nota_v := UI.etichetta(V["testo"], 21, UI.CENERE)
+			nota_v.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			nota_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			gv.add_child(nota_v)
 	# vista
 	var p4 := UI.pannello()
 	dx.add_child(p4)
@@ -229,13 +251,19 @@ func _costruisci() -> void:
 	cb3.text = Lingua.t("Inizia con il tavolo in 3D")
 	cb3.button_pressed = vista3d
 	cb3.toggled.connect(func(on): vista3d = on)
-	v4.add_child(cb3)
+	if not UI.mobile:
+		v4.add_child(cb3)
+	else:
+		cb3.free()
 	var ov := OptionButton.new()
 	ov.add_item(Lingua.t("IA veloce"), 0)
 	ov.add_item(Lingua.t("IA normale"), 1)
 	ov.add_item(Lingua.t("IA lenta"), 2)
 	ov.select(0 if ritardo < 0.4 else (1 if ritardo < 1.0 else 2))
 	ov.item_selected.connect(func(i): ritardo = [0.2, 0.7, 1.4][i])
+	if UI.mobile:
+		ov.custom_minimum_size.y = 68
+		ov.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v4.add_child(ov)
 
 
@@ -256,6 +284,10 @@ func _aggiorna_moduli() -> void:
 			cb.text = Lingua.t("%s — %s (%s)") % [x, Dati.MODULI[x]["nome"], Dati.MODULI[x]["difficolta"]]
 			cb.button_pressed = moduli_liberi.get(x, false)
 			cb.toggled.connect(func(on): moduli_liberi[x] = on; _aggiorna_moduli.call_deferred())
+			if UI.mobile:
+				cb.custom_minimum_size.y = 64
+				cb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				cb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			box_moduli.add_child(cb)
 
 
@@ -279,7 +311,11 @@ func _aggiorna_gruppi() -> void:
 		h.add_child(UI.etichetta(Lingua.t("Gruppo %d") % (i + 1), 18, UI.OCRA, true))
 		var le := LineEdit.new()
 		le.text = gruppi[i]["nome"]
-		le.custom_minimum_size.x = 260
+		if UI.mobile:
+			le.custom_minimum_size = Vector2(145, 66)
+			le.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		else:
+			le.custom_minimum_size.x = 260
 		le.max_length = 20
 		le.text_changed.connect(func(t): gruppi[i]["nome"] = t)
 		h.add_child(le)
@@ -316,7 +352,7 @@ func _inizia() -> void:
 
 func _pannello_online() -> void:
 	if pannello_online != null:
-		pannello_online.queue_free()
+		return
 	var fondo := ColorRect.new()
 	fondo.color = Color(0, 0, 0, 0.55)
 	fondo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -325,8 +361,16 @@ func _pannello_online() -> void:
 	cc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	fondo.add_child(cc)
 	pannello_online = UI.pannello(Color(0.18, 0.12, 0.08, 0.98), UI.OCRA)
-	pannello_online.custom_minimum_size.x = 760
-	cc.add_child(pannello_online)
+	if UI.mobile:
+		var sc := ScrollContainer.new()
+		sc.custom_minimum_size = Vector2(570, 550)
+		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		cc.add_child(sc)
+		pannello_online.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		sc.add_child(pannello_online)
+	else:
+		pannello_online.custom_minimum_size.x = 760
+		cc.add_child(pannello_online)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
 	pannello_online.add_child(v)
@@ -342,7 +386,10 @@ func _pannello_online() -> void:
 	var net: Net = main.get_net()
 	on_nome.text = String(net.load_session().get("name", gruppi[0]["nome"]))
 	hn.add_child(on_nome)
-	var hc := HBoxContainer.new()
+	var hc := BoxContainer.new()
+	hc.vertical = UI.mobile
+	if UI.mobile:
+		on_nome.custom_minimum_size.y = 66
 	hc.add_theme_constant_override("separation", 10)
 	v.add_child(hc)
 	var b_crea := UI.bottone(Lingua.t("Crea una stanza"), 20)
@@ -351,7 +398,7 @@ func _pannello_online() -> void:
 	on_code = LineEdit.new()
 	on_code.placeholder_text = Lingua.t("Codice")
 	on_code.max_length = 4
-	on_code.custom_minimum_size.x = 120
+	on_code.custom_minimum_size = Vector2(120, 66 if UI.mobile else 0)
 	hc.add_child(on_code)
 	var b_entra := UI.bottone(Lingua.t("Entra"), 20)
 	b_entra.pressed.connect(_online_entra)
