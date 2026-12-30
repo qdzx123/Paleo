@@ -455,6 +455,8 @@ func _aggiorna_colonna_dx() -> void:
 	registro.add_theme_font_size_override("normal_font_size", 16)
 	r.add_child(registro)
 	var righe: Array = motore.registro.slice(max(0, motore.registro.size() - 60))
+	if UI.mobile:
+		righe.reverse()
 	registro.text = "\n".join(righe.map(func(x): return "• " + String(x)))
 
 
@@ -564,6 +566,8 @@ func _area_giocatore(i: int) -> Control:
 func _carta_gruppo(i: int, id: int, sc := 1.0) -> Control:
 	var g: Dictionary = motore.giocatori[i]
 	var box := Control.new()
+	if UI.mobile:
+		box.mouse_filter = Control.MOUSE_FILTER_PASS
 	box.custom_minimum_size = Vector2(84, 129) * sc
 	var c := _carta(id, 84 * sc, 129 * sc)
 	box.add_child(c)
@@ -777,7 +781,10 @@ func _scegli_indice_carta(k: int) -> void:
 
 func _al_messaggio(t: String) -> void:
 	if registro != null:
-		registro.append_text("\n• " + t)
+		if UI.mobile:
+			registro.text = "• " + t + "\n" + registro.text
+		else:
+			registro.append_text("\n• " + t)
 
 
 func _al_evento(tipo: String, dati: Dictionary) -> void:

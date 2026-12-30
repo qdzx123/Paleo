@@ -166,6 +166,7 @@ func _impostazioni(dx: VBoxContainer) -> void:
 	opt_livello = OptionButton.new()
 	if UI.mobile:
 		cb_liv.custom_minimum_size.y = 58
+		cb_liv.mouse_filter = Control.MOUSE_FILTER_PASS
 		opt_livello.fit_to_longest_item = false
 		opt_livello.clip_text = true
 		opt_livello.custom_minimum_size.y = 68
@@ -232,6 +233,7 @@ func _impostazioni(dx: VBoxContainer) -> void:
 		cb.toggled.connect(func(on): varianti[k] = on)
 		if UI.mobile:
 			cb.custom_minimum_size.y = 62
+			cb.mouse_filter = Control.MOUSE_FILTER_PASS
 			cb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			cb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		gv.add_child(cb)
@@ -286,6 +288,7 @@ func _aggiorna_moduli() -> void:
 			cb.toggled.connect(func(on): moduli_liberi[x] = on; _aggiorna_moduli.call_deferred())
 			if UI.mobile:
 				cb.custom_minimum_size.y = 64
+				cb.mouse_filter = Control.MOUSE_FILTER_PASS
 				cb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 				cb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			box_moduli.add_child(cb)

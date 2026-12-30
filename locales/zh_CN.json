@@ -479,6 +479,10 @@
     "Tribù": "部落",
     "Notte e diario": "夜晚与日志",
     "Tocca una carta scoperta per leggerla.": "轻点正面卡牌查看详情。",
+    "Tocca una carta scoperta per ingrandirla. Scorri il tavolo e le azioni separatamente. In verticale scegli in basso, in orizzontale a destra.": "轻点翻开的卡牌查看大图、牌文和补充说明。桌面和行动区可以分别上下滑动。竖屏时在下方选择行动，横屏时在右侧选择。",
+    "Tocca un dorso per esplorare. Gli attrezzi monouso si usano automaticamente, con il minimo consumo.": "点按行动区的牌背选择探索地点。系统会自动选用满足要求所需的一次性工具，尽量减少消耗。",
+    "Per far agire prima un compagno scegli «Aspetta». Puoi accettare o rifiutare una richiesta di aiuto.": "需要等队友先行动时，选择「等待」。队友请求协助时，你可以决定是否同意。",
+    "La partita locale si salva nel browser. Puoi riprenderla dal menu.": "本地对局会自动保存在当前浏览器中，回到主菜单即可继续。",
     "Giorno %d": "第 %d 天",
     "Riprendi": "继续游戏",
     "Nuova partita": "开始新游戏"

@@ -91,8 +91,26 @@ func _ready() -> void:
 	t.add_theme_font_size_override("bold_font_size", 25 if UI.mobile else 21)
 	t.text = Lingua.regole(REGOLE)
 	if UI.mobile:
-		t.text = t.text.replace("鼠标悬停在卡牌上", "点按正面卡牌").replace("Passa il mouse su una carta", "Tocca una carta scoperta")
-	v.add_child(t)
+		# In entrambe le lingue l'ultima sezione descrive i comandi del desktop.
+		var fine_titolo := "[/font_size]"
+		var comandi := t.text.rfind(fine_titolo)
+		if comandi >= 0:
+			t.text = t.text.left(comandi + fine_titolo.length()) + "\n" + "\n".join([
+				Lingua.t("Tocca una carta scoperta per ingrandirla. Scorri il tavolo e le azioni separatamente. In verticale scegli in basso, in orizzontale a destra."),
+				Lingua.t("Tocca un dorso per esplorare. Gli attrezzi monouso si usano automaticamente, con il minimo consumo."),
+				Lingua.t("Per far agire prima un compagno scegli «Aspetta». Puoi accettare o rifiutare una richiesta di aiuto."),
+				Lingua.t("La partita locale si salva nel browser. Puoi riprenderla dal menu.")])
+		var sc := ScrollContainer.new()
+		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		v.add_child(sc)
+		t.fit_content = true
+		t.scroll_active = false
+		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		sc.add_child(t)
+	else:
+		v.add_child(t)
 
 
 func _chiudi() -> void:

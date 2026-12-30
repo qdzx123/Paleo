@@ -139,7 +139,10 @@ func _aggiorna() -> void:
 	_aggiorna_colonna_sx()
 	_aggiorna_colonna_dx()
 	registro.add_theme_font_size_override("normal_font_size", 23)
-	registro.custom_minimum_size.y = 440
+	registro.fit_content = true
+	registro.scroll_active = false
+	registro.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	registro.custom_minimum_size.y = 0
 	_svuota(area_squadre)
 	for i in motore.giocatori.size():
 		area_squadre.add_child(_squadra(i))
@@ -260,12 +263,14 @@ func _carta(id: int, w: float, h: float) -> TextureRect:
 func _tocco(c: Control, azione: Callable) -> void:
 	var b := Button.new()
 	b.flat = true
+	b.mouse_filter = Control.MOUSE_FILTER_PASS
 	b.focus_mode = Control.FOCUS_NONE
 	b.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	b.pressed.connect(azione)
 	# La scelta avviene al rilascio, non durante uno scorrimento.
 	if c is Container:
 		var t := Control.new()
+		t.mouse_filter = Control.MOUSE_FILTER_PASS
 		t.custom_minimum_size = c.get_combined_minimum_size()
 		c.add_sibling(t)
 		c.reparent(t, false)

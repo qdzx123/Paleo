@@ -70,7 +70,7 @@ if (typeof Engine !== 'undefined') {
   } else {
     const engine = new Engine(config);
     engine.startGame({onProgress(current, total) {
-      if (!total) return;
+      if (!total || !find('#loading')) return;
       const n = Math.min(100, Math.floor(100 * current / total));
       find('#bar').style.width = n + '%';
       find('.track').setAttribute('aria-valuenow', n);

@@ -212,6 +212,9 @@ static func _stile_pietra(bg: Color, bordo: Color) -> StyleBoxFlat:
 ## Pannello "pelle conciata" scuro con bordo ocra.
 static func pannello(colore := Color(0.20, 0.14, 0.10, 0.92), bordo := OCRA_SCURA) -> PanelContainer:
 	var p := PanelContainer.new()
+	# I pannelli interni devono lasciar arrivare il trascinamento allo ScrollContainer.
+	if mobile:
+		p.mouse_filter = Control.MOUSE_FILTER_PASS
 	var s := StyleBoxFlat.new()
 	s.bg_color = colore
 	s.border_color = bordo
@@ -283,6 +286,7 @@ static func bottone(testo: String, size := 20) -> Button:
 	b.add_theme_font_size_override("font_size", maxi(size, 24) if mobile else size)
 	if mobile:
 		b.custom_minimum_size.y = 68
+		b.mouse_filter = Control.MOUSE_FILTER_PASS
 	return b
 
 
